@@ -1,0 +1,38 @@
+# Java compiled files
+*.class
+*.jar
+*.war
+
+# Maven
+target/
+
+# Spring Tool Suite / Eclipse
+.settings/
+.project
+.classpath
+.springBeans
+.sts4-cache/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# React / Node
+node_modules/
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
