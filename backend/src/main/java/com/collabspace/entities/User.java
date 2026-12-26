@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -20,15 +21,15 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "users")
+@AttributeOverride(
+	    name = "id",
+	    column = @Column(name = "user_id")
+	)
 @Getter
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
-public class User {
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
-@Column(name = "user_id")
-private Long userId;
+public class User extends BaseEntity{
 
 @NonNull
 @Column(name = "full_name", length = 100, nullable = false)
@@ -46,8 +47,4 @@ private String password;
 @Enumerated(EnumType.STRING)
 @Column(name = "User_role", nullable = false)
 private UserRole role;
-
-@CreationTimestamp
-@Column(name = "created_at", updatable = false)
-private LocalDate createdAt;
 }
