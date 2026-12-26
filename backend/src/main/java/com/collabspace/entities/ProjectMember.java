@@ -2,6 +2,7 @@
 package com.collabspace.entities;
 
 import java.time.LocalDateTime;
+import java.util.*;
 
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -15,6 +16,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
@@ -40,11 +42,7 @@ import lombok.Setter;
 @RequiredArgsConstructor
 public class ProjectMember extends BaseEntity{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "project_member_id")
-    private Long projectMemberId;
-
+ 
     @NonNull
     @ManyToOne
     @JoinColumn(name = "project_id", nullable = false)
@@ -65,4 +63,17 @@ public class ProjectMember extends BaseEntity{
     @Enumerated(EnumType.STRING)
     @Column(name = "membership_status", nullable = false)
     private ProjectMembershipStatus membershipStatus =  ProjectMembershipStatus.ACTIVE;
+    
+   
+    @OneToMany(mappedBy = "createby")
+    private List<Task> createdTasks = new ArrayList<>();
+    
+    
+    @OneToMany(mappedBy = "assignedTo")
+    private List<Task> assignedTask=new ArrayList<>();
+    
+    
+    @OneToMany(mappedBy = "writesBy")
+    private List<Comment> comments=new ArrayList<>();
+
 }

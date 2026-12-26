@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,28 +22,25 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "comment")
+@AttributeOverride(
+	    name = "id",
+	    column = @Column(name = "Comment_id")
+	)
 @Getter
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
-public class Comment {
-
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "comment_id")
-	private Long commentId;
-	
+public class Comment extends BaseEntity {
 	
 	@NonNull
 	@Column(name = "comment_text", length = 300, nullable = false)
 	private String commentText;
 	
-	@CreationTimestamp
-	@Column(name = "created_at", updatable = false)
-	private LocalDate createdAt;
-	
 	@ManyToOne
 	@JoinColumn(name = "task_id")
 	private Task task;
 
+	@ManyToOne
+	@JoinColumn(name="writes_by")
+	private ProjectMember writesBy;
 }
